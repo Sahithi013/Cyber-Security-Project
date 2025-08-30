@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Result</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f9; text-align: center; }
+        .container { width: 50%; margin: 50px auto; background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .safe { color: green; font-weight: bold; }
+        .unsafe { color: red; font-weight: bold; }
+        ul { text-align: left; display: inline-block; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>URL Check Result</h1>
+        <p><strong>URL:</strong> {{ url }}</p>
+
+        {% if safe %}
+            <p class="safe">✅ This URL looks safe!</p>
+        {% else %}
+            <p class="unsafe">⚠️ This URL looks suspicious!</p>
+            <h3>Issues detected:</h3>
+            <ul>
+                {% for issue in issues %}
+                <li>{{ issue }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <br>
+        <a href="/">🔙 Check another URL</a>
+    </div>
+</body>
+</html>
